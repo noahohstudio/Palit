@@ -278,7 +278,7 @@
   if (q.get("music") === "0" || q.has("prompter")) kit.musicOn = false;   // the voiceover guide plays no sound at all (entry 278)
   function speakerColor(w) { return kit.colors[w] || (B.speakers || {})[w] || "#1d1d1f"; }
   function speakerName(w) { return kit.names[w] || w; }
-  function markUrl() { return kit.logo || B.markUrl || null; }
+  function markUrl() { return kit.logo || B.filmMarkUrl || B.markUrl || null; }
   function paintMark(node, color) {
     var u = markUrl();
     node.classList.toggle("shaped", !!u && kit.mode !== "image");

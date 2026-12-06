@@ -20,6 +20,9 @@
   --dur-appear: 200ms;
   --dur-capture: 360ms;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  /* Palit's weight: SF Pro Light (entry 310, D60; Noah, October 30: "it encapsulates the collective, uninvasive atmosphere
+     of palit, whilst still being legible") */
+  --weight: 300;
 }
 * { box-sizing: border-box; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -27,10 +30,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Type: SF Pro, unbolded (A30). Hierarchy from size and ink. */
-.ts-display { font-size: 72px; line-height: 1; letter-spacing: -0.035em; font-weight: 400; }
-.ts-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 400; }
-.ts-heading { font-size: 20px; letter-spacing: -0.015em; font-weight: 400; }
+/* Type: SF Pro Light (A30, D60). Hierarchy from size and ink, never weight. */
+.ts-display { font-size: 72px; line-height: 1; letter-spacing: -0.035em; font-weight: var(--weight); }
+.ts-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.025em; font-weight: var(--weight); }
+.ts-heading { font-size: 20px; letter-spacing: -0.015em; font-weight: var(--weight); }
 .ts-body { font-size: 15px; }
 .ts-caption { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .ts-small { font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }

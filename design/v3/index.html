@@ -53,6 +53,33 @@
   /* Palit's window, after the story workshop (entries 124 to 154): a white top bar of Palit's own, not a Mac toolbar (A77) */
   .pw { position: absolute; left: 150px; top: 62px; width: 1120px; height: 776px; z-index: 20; display: flex; flex-direction: column; background: var(--paper); border-radius: 12px; overflow: hidden; box-shadow: 0 32px 90px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.26); animation: fadeIn 240ms ease-out both; }
   .pw[hidden] { display: none; }
+  /* The weight (entries 308 and 310). Light is Palit's: SF Pro Light on everything (Noah, October 30: "it encapsulates the
+     collective, uninvasive atmosphere of palit, whilst still being legible"). ?cfg=weight:regular shows it as it was, and
+     weight:thin, the other one he tried, sets Thin on the big type (names, days, titles) and Light on the rest */
+  body.wt-light #stage, body.wt-light #stage b, body.wt-thin #stage, body.wt-thin #stage b { font-weight: 300; }
+  body.wt-thin #stage .dh b, body.wt-thin #stage .fan-cap .nm, body.wt-thin #stage .pal .pn, body.wt-thin #stage .study-h .sn2,
+  body.wt-thin #stage .first .big, body.wt-thin #stage .sp-nm, body.wt-thin #stage .sc-foot .tt, body.wt-thin #stage .col .big .nm,
+  body.wt-thin #stage .res .w { font-weight: 200; }
+  /* The headers, names and big moments in Neue Haas Grotesk Display Pro, never its Text Pro, from brand.js's "Palit Display";
+     everything else stays SF Pro (Noah, October 31, entry 325: "some of the headers and names and big moments ... becomes
+     Display Pro, but for everything else that was already in SF, we keep with SF"). The weight follows ?cfg=weight (Light is
+     45 Light). Its spacing opens up as it gets smaller, since the Display cut is drawn for big type. ?cfg=display:sf shows
+     it all in SF, as it was */
+  body.dp-nhg #stage .dh b, body.dp-nhg #stage .fan-cap .nm, body.dp-nhg #stage .pal .pn, body.dp-nhg #stage .study-h .sn2,
+  body.dp-nhg #stage .first .big, body.dp-nhg #stage .sp-nm, body.dp-nhg #stage .sc-foot .tt, body.dp-nhg #stage .col .big .nm,
+  body.dp-nhg #stage .res .w { font-family: "Palit Display", var(--font); }
+  body.dp-nhg #stage .fan-cap .nm, body.dp-nhg #stage .first .big, body.dp-nhg #stage .sp-nm { letter-spacing: -0.01em; }
+  body.dp-nhg #stage .dh b, body.dp-nhg #stage .study-h .sn2, body.dp-nhg #stage .sc-foot .tt { letter-spacing: 0; }
+  body.dp-nhg #stage .pal .pn, body.dp-nhg #stage .col .big .nm, body.dp-nhg #stage .res .w { letter-spacing: 0.01em; }
+  /* A day's header at 11 or 13, when the days are compact or small, is small type, so it stays SF */
+  body.dp-nhg #stage .day.compact .dh b, body.dp-nhg #stage .pw.d-small .dh b { font-family: var(--font); letter-spacing: 0; }
+  /* The desktop app (?app, entry 304): only Palit's window, filling the Mac window the native shell draws around it. The
+     real traffic lights sit where the drawn ones were, and the bar takes the real title bar's height */
+  body.app #stage { background: var(--paper); }
+  body.app #desk, body.app #mbi, body.app #strips, body.app #controls { display: none; }
+  body.app .pw { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; animation: none; }
+  body.app .pw .bar { height: var(--app-bar, 52px); }
+  body.app .pw .lights { visibility: hidden; width: var(--app-lights, 52px); }
   .bar { flex: none; height: 56px; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #ededef; }
   .lights { display: flex; gap: 8px; }
   .lights button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14); cursor: pointer; }
@@ -168,8 +195,14 @@
   .hunt .cs .t { flex: 1 1 0; max-width: 230px; }
   .src { position: relative; overflow: hidden; background: #e9e9eb; }
   .src img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .src.mos { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-  .src.mos i { display: block; }
+  /* Where a color has no picture of its source, its eight neighbors stand in. Since entry 355 they are a soft blur of those
+     colors rather than a grid of nine squares, so a place reads as either its picture or its colors, never a third thing
+     (Noah, November 2: “Lets lean into one or the other, and when not applicable, use soft blurred gradients of the colors
+     instead”). ?cfg=around:grid shows the grid as it was */
+  .src.mos .mz, .sp-src .nb .mz { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .src.mos i, .sp-src .nb i { display: block; }
+  body.nb-blur .src.mos .mz { inset: -30%; filter: blur(calc(var(--hh, 96px) * 0.16)); }
+  body.nb-blur .sp-src .nb .mz { inset: -30%; filter: blur(48px); }
 
   /* All colors, by hue: the fan, in Days behind the ring (A74, A81, A91). 168 by 274, 12° apart, the chosen card lifted 124px */
   .fan { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
@@ -224,6 +257,23 @@
   /* Table: try colors together (A74, A84, A85). Grounds to set them on, a search at the bottom, names when you ask. */
   .table { position: absolute; inset: 0; background: #efeff0; overflow: hidden; }
   .table .hint { position: absolute; left: 22px; top: 16px; font-size: 13px; color: var(--ink-2); pointer-events: none; }
+  /* The ground the colors sit on (entry 307): a small index of four presets down the right, and the ground in three sections
+     that each ease to their color, so All three is white, mid gray and black side by side */
+  .table .gsecs { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); pointer-events: none; }
+  .table, .table .gsecs i { transition: background-color 240ms cubic-bezier(.2, .8, .2, 1); }
+  .table[data-ground="gray"] .hint { color: #1d1d1f; }
+  .table[data-ground="black"] .hint { color: #c7c7cc; }
+  .table .grounds-ix { position: absolute; right: 20px; top: 56px; z-index: 50; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 10px; background: rgba(255, 255, 255, 0.92); border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.16); }
+  .table .grounds-ix button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 3px 0; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .table .grounds-ix button:hover { color: var(--ink); }
+  .table .grounds-ix button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .table .grounds-ix i { flex: none; width: 14px; height: 14px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); }
+  /* Where the ground under them is mid gray or black, the table's buttons sit on white so they read */
+  .table[data-ground="gray"] .acts .tbtn:not(.ink):not([aria-pressed="true"]), .table[data-ground="black"] .acts .tbtn:not(.ink):not([aria-pressed="true"]),
+  .table[data-ground="all"] .acts .tbtn:not(.ink):not([aria-pressed="true"]) { background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+  .table[data-ground="black"] .tbtn.ink, .table[data-ground="all"] .tbtn.ink { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.4); }
+  .table[data-ground="black"] .tback { color: #c7c7cc; }
+  .table[data-ground="gray"] .tback { color: #1d1d1f; }
   .table .acts { position: absolute; right: 20px; top: 12px; display: flex; gap: 6px; z-index: 50; }
   .ground { position: absolute; width: 150px; height: 150px; }
   .ground p { position: absolute; left: 0; top: calc(100% + 6px); font-size: 11px; color: var(--ink-2); }
@@ -314,10 +364,15 @@
 
   /* The specimen card (A60, A61): the color over where you found it, your name as the hero, the scratch pad */
   .sheet { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(246, 246, 247, 0.74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fadeIn 220ms ease-out both; }
-  .spec { position: relative; width: 880px; height: 580px; display: grid; grid-template-columns: 45% 55%; background: var(--paper); box-shadow: 0 26px 64px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.18); }
+  /* The card grows with its name: a name on two lines makes it taller, rather than pushing what's under it off the bottom
+     (entry 312; Noah, October 30: "when the line breaks on the title, the cards elements shift, but the card shape itself
+     does not"). It stays inside the window, and past that its right side scrolls */
+  .spec { position: relative; width: 880px; min-height: 580px; max-height: calc(100% - 40px); display: grid; grid-template-columns: 45% 55%; grid-template-rows: minmax(0, 1fr); background: var(--paper); box-shadow: 0 26px 64px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.18); }
+  .spec .sp-form { min-height: 0; overflow-y: auto; }
   .sp-src { position: relative; overflow: hidden; background: #e9e9eb; }
   .sp-src .crop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .sp-src .nb { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .sp-src .nb { position: absolute; inset: 0; overflow: hidden; }
+  .sp-src .nb.solo .mz { grid-template-columns: 1fr; grid-template-rows: 1fr; }
   .sp-chip { position: absolute; left: 50%; top: 48%; width: 46%; transform: translate(-50%, -50%); background: var(--paper); padding: 8px 8px 0; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26); }
   .sp-chip .sw { width: auto; height: auto; aspect-ratio: 1 / 1.05; box-shadow: none; }
   .sp-chip .lb { display: flex; justify-content: space-between; font-size: 11px; padding: 7px 2px 8px; }
@@ -335,6 +390,12 @@
   .sp-rows dd button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
   .sp-rows dd button:hover { text-decoration: underline; text-underline-offset: 2px; }
   .vals { display: flex; gap: 14px; flex-wrap: wrap; }
+  /* Nothing long runs off the card or the page (Noah, November 6: “lets also make sure to shorten whenever the link goes off
+     the apge”). A real pick's page address sits on its own line and shortens with an ellipsis; its title holds all of it.
+     Each step of the trail shortens the same way. A place's lines and Similar's rows break inside a long word */
+  .sp-rows .addr { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trail button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hunt .st .w, .hunt .st .v, .sim button span, .sp-rows dd { overflow-wrap: anywhere; }
   .sim { display: flex; flex-direction: column; gap: 3px; }
   .sim button { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; align-items: center; }
   .sim i { width: 14px; height: 14px; }
@@ -672,6 +733,12 @@
   var W = 1440, H = 900, TODAY = "October 18";
   var q = new URLSearchParams(location.search);
   if (q.has("clean")) document.body.classList.add("clean");
+  // The desktop app (entry 304): ?app shows only the window, at the app window's own size, and takes real picks from the
+  // native shell (Palette/), which keeps every one on this Mac. Today is the real day. &archive=empty starts it empty (A71),
+  // and &archive=years with two and a half years kept (entry 305)
+  var APP = q.has("app");
+  if (APP) { document.body.classList.add("app", "clean"); TODAY = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" }); }
+  function post(kind, data) { try { window.webkit.messageHandlers.palit.postMessage({ kind: kind, data: data === undefined ? null : data }); } catch (e) {} }
 
   /* ---------- Color ---------- */
   function lum(hex) {
@@ -803,10 +870,10 @@
     shell: ["words", "native"], letters: ["bar", "row"], spectrum: ["ring", "tab"], table: ["tab", "palette", "off"],
     search: ["field", "icon"], zoom: ["dots", "plain"], rail: ["on", "off"], days: ["full", "date", "small"],
     names: ["one", "two", "word"], count: ["full", "plain", "off"], similar: ["long", "short"], also: ["on", "off"],
-    polish: ["off", "on"]
+    polish: ["off", "on"], weight: ["regular", "light", "thin"], display: ["sf", "nhg"], around: ["grid", "blur"]
   };
   var V3 = { shell: "words", letters: "row", spectrum: "tab", table: "palette", search: "icon", zoom: "plain", rail: "off",
-    days: "date", names: "two", count: "plain", similar: "short", also: "on", polish: "on" };
+    days: "date", names: "two", count: "plain", similar: "short", also: "on", polish: "on", weight: "light", display: "nhg", around: "blur" };
   var CFG = {};
   Object.keys(V3).forEach(function (k) { CFG[k] = V3[k]; });
   function setCfg(o) { Object.keys(o || {}).forEach(function (k) { if (CFG_KEYS[k] && CFG_KEYS[k].indexOf(o[k]) >= 0) CFG[k] = o[k]; }); }
@@ -821,6 +888,9 @@
   function title(c) { return c.name || c.placeholder; }
   function byNo(n) { return colors.filter(function (c) { return c.number === n; })[0]; }
   function label(c) { return no(c.number) + ", " + (c.name || "Unnamed") + ", " + c.hex; }
+  // A number as it shows, without "No." (entry 311; Noah, October 30: "I think we could lose \"No.\" from the numbers - its
+  // inferred"). What VoiceOver reads keeps it (label, above), where "No. 028" says more than "028"
+  function numeral(n) { return pad(n); }
   function vars(c) { return "--c:" + c.hex + ";--on:" + c.on; }
   // The shared sample (28 colors from June 3) and v3's older colors (archive.js, entry 161), numbered by when each was
   // kept, so No. 001 is the oldest. sn() finds a sample color by its number in the sample; tn() finds today's colors.
@@ -872,6 +942,28 @@
     });
     next = colors.length + 1; palettes = []; placed = []; st.deskPal = null; st.fresh = false;
     drawStrips();
+  }
+  /* The demo app's lived-in archive (Noah, October 29: "one that is deeply integrated? Say year 2-3"): the longtime
+     archive's last two and a half years, from May 2024, numbered from No. 001. Its bigger hunts became palettes, named after
+     where they happened, and a few named colors are pinned. Made up on purpose, like the longtime archive (D25) */
+  function useYearsArchive() {
+    var from = new Date(2024, 4, 1).toISOString(), year = new Date().getFullYear();
+    colors = longArchive().filter(function (s) { return s.capturedAt >= from; }).map(function (s, i) {
+      var from2 = s.sourceType === "Photos" || s.sourceType === "Figma" ? s.sourceType : U.place(s), d = new Date(s.capturedAt);
+      return make({ number: i + 1, hex: s.hex, name: s.name, placeholder: PC.placeholder(s.hex, from2), app: s.sourceType, place: U.place(s), src: U.sourceTitle(s),
+        day: U.day(s.capturedAt) + (d.getFullYear() === year ? "" : ", " + d.getFullYear()), at: s.capturedAt, neighbors: s.neighbors });
+    });
+    next = colors.length + 1;
+    var hunts = {}, order = [];
+    colors.forEach(function (c) { var k = c.place + "|" + c.src + "|" + c.day; if (!hunts[k]) { hunts[k] = []; order.push(k); } hunts[k].push(c); });
+    palettes = [];
+    order.filter(function (k) { return hunts[k].length >= 5; }).forEach(function (k, i) {
+      if (i % 2) return;
+      var cs = hunts[k], p = { id: "p-y" + i, name: cs[0].app === "Photos" ? cs[0].src.replace(/^IMG_\d+ — /, "") : cs[0].src, members: cs.map(function (c) { return c.number; }), day: cs[0].day };
+      cs.forEach(function (c) { c.palette = p.id; });
+      palettes.unshift(p);
+    });
+    colors.filter(function (c) { return c.name; }).forEach(function (c, i) { if (i % 9 === 0) c.pinned = true; });
   }
   function seedSample() {
     var all = S.captures.map(function (s) { return { s: s, orig: s.number }; }).concat(EARLIER.map(function (s) { return { s: s, orig: null }; }));
@@ -952,6 +1044,7 @@
   function drawMark() {
     if (held("mark") && !held("ink")) return;
     var c = colors.reduce(function (a, b) { return !a || b.number > a.number ? b : a; }, null), m = $("mbi");
+    if (APP) post("mark", c ? c.hex : null);
     // Daeun's logo, once it's in design/brand/brand.js (entry 173): a shape filled with the last color, or the logo as it is
     var B = window.PALIT_BRAND || {}, mk = $("mark");
     mk.classList.toggle("shaped", !!B.markUrl && B.markMode !== "image");
@@ -963,6 +1056,10 @@
   }
   function drawStrips(landed) {
     drawMark();
+    // In the app, the palette lives on the real desktop: the shell draws it at the screen's edge from this (entry 306)
+    if (APP) post("strips", { pinned: st.deskPal ? palName(palById(st.deskPal)) : null, landed: landed || null, colors: deskColors().map(function (c) {
+      return { number: c.number, hex: c.hex, rgb: "rgb(" + PC.displayRgb(c.hex).split(" ").join(", ") + ")", oklch: "oklch(" + PC.displayOklch(c.hex) + ")", label: label(c) };
+    }) });
     if (held("strips")) return;
     strips.textContent = "";
     strips.appendChild(el("div", { class: "grip", title: "Drag to move the palette; drop it at an edge to dock it", "aria-hidden": "true" }));
@@ -1130,6 +1227,9 @@
     pw.classList.toggle("z-plain", CFG.zoom === "plain");
     pw.classList.toggle("d-date", CFG.days === "date"); pw.classList.toggle("d-small", CFG.days === "small");
     pw.classList.toggle("polished", CFG.polish === "on"); document.body.classList.toggle("polished", CFG.polish === "on");
+    document.body.classList.toggle("wt-light", CFG.weight === "light"); document.body.classList.toggle("wt-thin", CFG.weight === "thin");
+    document.body.classList.toggle("dp-nhg", CFG.display === "nhg");
+    document.body.classList.toggle("nb-blur", CFG.around === "blur");
     var hue = pw.querySelector(".hue"), hrow = $("hrow"), bar = pw.querySelector(".bar");
     if (CFG.letters === "row" && hue.parentNode !== hrow) hrow.insertBefore(hue, hrow.firstChild);
     if (CFG.letters !== "row" && hue.parentNode !== bar) bar.insertBefore(hue, bar.querySelector(".tabs"));
@@ -1160,6 +1260,7 @@
   // go to close the palette window"): the card used to be taken away first, so for the moment the window took to fade, the
   // palettes under its frosted glass showed sharp, every color at once. Now nothing in the window changes as it goes.
   function closeWindow(instant) {
+    if (APP) { closeMenus(); closeWeeks(); closeSheet(); if (instant !== true) post("hide"); return; }
     var pw = $("pw"), fade = CFG.polish === "on" && !pw.hidden && instant !== true;
     closeMenus(); closeWeeks(); st.selected = [];
     if (fade && sheet) { if (goneSheet) goneSheet.remove(); goneSheet = sheet; sheet = null; sheetRefresh = null; goneSheet.style.pointerEvents = "none"; }
@@ -1190,20 +1291,29 @@
   function dayName(d) { return MONTHS[d.getMonth()] + " " + d.getDate(); }
   function timeOf(d) { var h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ":" + ("0" + m).slice(-2) + (h < 12 ? " AM" : " PM"); }
   function whereOf(c) {
+    if (c.real) return c.place;
     if (c.app === "Photos") return c.src || c.place;
     if (c.app === "Browser") return c.src ? c.src.charAt(0).toUpperCase() + c.src.slice(1) : c.place;
     if (c.app === "Preview" || c.app === "Shared") return c.place;
     if (c.app === "Safari") return c.place;
     return c.place + (c.src ? ", " + c.src : "");
   }
+  /* A real pick's page address (Noah, November 6: “Keep the address”), shown the way the desks show theirs: the site alone,
+     or the site and the path, without https:// or www. */
+  function siteOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return null; } }
+  function addrOf(u) { try { var x = new URL(u), path = (x.pathname || "").replace(/\/$/, ""); if (x.protocol === "file:") return decodeURIComponent(path.split("/").pop() || "") || null; return x.hostname.replace(/^www\./, "") + path; } catch (e) { return null; } }
   function viaOf(c) {
+    if (c.real) return c.app + (c.url && c.src && siteOf(c.url) ? ", " + siteOf(c.url) : "");
     if (c.app === "Photos") return c.place + " in Photos";
     if (c.app === "Browser") return c.place;
     if (c.app === "Preview" || c.app === "Safari") return c.app + (c.url ? ", " + c.url : "");
     if (c.app === "Shared") return c.src;
     return c.app;
   }
-  function keyOf(c) { return c.place + "|" + c.src; }
+  // A place's key. A real pick from a browser is a place by its page: the address without its #fragment, so two tabs on two
+  // pages are two places, even on one site (Noah, November 6: “even when im on completely separate browser tabs, Palit thinks
+  // all colors are from there”). A pick with only its app still groups by the app
+  function keyOf(c) { return c.real && c.url ? "url|" + String(c.url).split("#")[0] : c.place + "|" + c.src; }
   function dayLabel(c) { return c.day === TODAY ? "today" : c.day; }
 
   /* The zoom (A87): four stops, each its own idea; ⌘− and ⌘+ step, ⌘0 goes back to your names */
@@ -1261,7 +1371,8 @@
     old.style.pointerEvents = "none";
     if (z && !still) old.style.transformOrigin = sightOrigin(old);
     var to = still ? "none" : z ? "scale(" + (1 + 0.012 * z) + ")" : demo ? "translateY(-6px)" : "none";
-    var a = old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: to }], { duration: (still ? 120 : demo ? 240 : 180) * K, easing: DEMO_OUT, fill: "forwards" });
+    // A stop of the zoom, out of the playback, goes in half the time (entry 392, Noah: “slow when transitioning between minimize/maximize”)
+    var a = old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: to }], { duration: (still ? 120 : demo ? 240 : z ? 90 : 180) * K, easing: DEMO_OUT, fill: "forwards" });
     swapping = { change: change, o: o, anim: a, anchor: anchor };
     a.onfinish = function () {
       var s = swapping; if (!s || s.anim !== a) return;
@@ -1291,6 +1402,12 @@
     var K = motionK(), still = calm(), z = mode.zoom || 0, demo = demoMotion(), lead = mode.kind === "enter" ? (demo ? 120 : 60) : 0;
     if (demo && root.matches(".fan")) { fanEntrance(root, K, lead); return; }
     if (demo && mode.open && dayEntrance(root, K)) return;
+    // A stop of the zoom, out of the playback: the whole view settles and fades in once, in 220ms, no piece by piece (entry 392)
+    if (z && !demo && !still) {
+      root.style.transformOrigin = sightOrigin(root);
+      root.animate([{ opacity: 0, transform: "scale(" + (1 - 0.01 * z) + ")" }, { opacity: 1, transform: "none" }], { duration: 220 * K, easing: "cubic-bezier(.2, .8, .2, 1)" });
+      return;
+    }
     var vr = body.getBoundingClientRect(), slack = 40 * scaleK();
     var list = root.matches(".fan, .table, .first") ? [root] : Array.prototype.filter.call(root.querySelectorAll(PIECES), function (n) { var r = n.getBoundingClientRect(); return r.width > 0 && r.bottom > vr.top - slack && r.top < vr.bottom + slack; });
     if (z && !still && list[0] !== root) {
@@ -1521,7 +1638,7 @@
   }
   function tile(c, o) {
     o = o || {};
-    var b = el("button", { type: "button", class: "t" + (isSel(c.number) ? " sel" : ""), "data-n": String(c.number), style: vars(c) + (o.style ? ";" + o.style : ""), "aria-label": label(c) + (c.pinned ? ", pinned" : "") + ", " + whereOf(c) }, [o.noName ? null : nameSpan(c, o.short), o.noName ? null : el("span", { class: "tno num", "aria-hidden": "true", text: no(c.number) }), c.pinned ? el("span", { class: "pin", "aria-hidden": "true" }) : null]);
+    var b = el("button", { type: "button", class: "t" + (isSel(c.number) ? " sel" : ""), "data-n": String(c.number), style: vars(c) + (o.style ? ";" + o.style : ""), "aria-label": label(c) + (c.pinned ? ", pinned" : "") + ", " + whereOf(c) }, [o.noName ? null : nameSpan(c, o.short), o.noName ? null : el("span", { class: "tno num", "aria-hidden": "true", text: numeral(c.number) }), c.pinned ? el("span", { class: "pin", "aria-hidden": "true" }) : null]);
     b.addEventListener("click", function (e) { if (gathers(e)) toggleSel(c); else openCard(c, o.trail || defaultTrail(c)); });
     b.addEventListener("mouseenter", function () { hoverGrow(b, true); });
     b.addEventListener("mouseleave", function () { hoverGrow(b, false); });
@@ -1596,7 +1713,7 @@
     var s = size ? "width:" + size + "px;height:" + size + "px" : null;
     if (c.crop) return el("div", { class: "src", style: s }, [el("img", { src: c.crop, alt: "" })]);
     var nb = c.neighbors || [];
-    return el("div", { class: "src mos", style: s, "aria-hidden": "true" }, [nb[0], nb[1], nb[2], nb[3], c.hex, nb[4], nb[5], nb[6], nb[7]].map(function (h) { return el("i", { style: "background:" + (h || c.hex) }); }));
+    return el("div", { class: "src mos", style: s, "aria-hidden": "true" }, [el("div", { class: "mz" }, [nb[0], nb[1], nb[2], nb[3], c.hex, nb[4], nb[5], nb[6], nb[7]].map(function (h) { return el("i", { style: "background:" + (h || c.hex) }); }))]);
   }
   function firstCrop(list) { var w = list.filter(function (c) { return c.crop; }); return w.length ? w.reduce(function (a, b) { return a.number <= b.number ? a : b; }) : null; }
   function groupsBy(list, keyFn) { var out = []; list.forEach(function (c) { var k = keyFn(c), g = out.filter(function (x) { return x.k === k; })[0]; if (g) g.list.push(c); else out.push({ k: k, list: [c] }); }); return out; }
@@ -1665,7 +1782,7 @@
           var c0 = p.list[0];
           return el("div", { class: "pg", style: "flex-grow:" + p.list.length }, [
             el("p", { class: "w" }, CFG.polish === "on" ? [el("b", { text: whereOf(c0) }), el("span", { class: "via", text: viaOf(c0) })] : [el("b", { text: whereOf(c0) }), "  " + viaOf(c0)]),
-            el("div", { class: "cs" }, p.list.slice().reverse().map(function (c) { return el("div", null, [tile(c, { short: true }), el("p", { class: "lbl num", text: no(c.number) + (today ? ", " + timeOf(dateOf(c)) : "") })]); }))
+            el("div", { class: "cs" }, p.list.slice().reverse().map(function (c) { return el("div", null, [tile(c, { short: true }), el("p", { class: "lbl num", text: numeral(c.number) + (today ? ", " + timeOf(dateOf(c)) : "") })]); }))
           ]);
         }));
       }
@@ -1810,7 +1927,8 @@
     else box.appendChild(el("div", { class: "pins" }, pins.map(function (c) { return tile(c, { trail: [{ label: "Palettes", go: closeSheet }] }); })));
     box.appendChild(el("p", { class: "sub-h", text: "Your palettes" }));
     palettes.forEach(function (p) { box.appendChild(paletteRow(p)); });
-    box.appendChild(el("p", { class: "sub-h", text: "Shared with you" }));
+    // Only when something's been shared: Palit.app's archives have nothing shared, and the heading stood over nothing (November 24)
+    if (shared.length) box.appendChild(el("p", { class: "sub-h", text: "Shared with you" }));
     shared.forEach(function (s) { box.appendChild(sharedRow(s)); });
     return box;
   }
@@ -1895,7 +2013,11 @@
   }
 
   /* ---------- Table: try colors together (A74, A84, A85). What's on it stays while you look elsewhere. ---------- */
-  var placed = [], tableNames = false;
+  var placed = [], tableNames = false, tableGround = "white";
+  // Noah, October 30: "could we instead have a small index of presets that change the background that the colors sit on? A
+  // pure white, a mid gray, a black, and a preset that has all three taking up sections of the screen"
+  var GROUNDS = [["white", "White", ["#ffffff", "#ffffff", "#ffffff"]], ["gray", "Mid gray", ["#7f7f7f", "#7f7f7f", "#7f7f7f"]],
+    ["black", "Black", ["#111111", "#111111", "#111111"]], ["all", "All three", ["#ffffff", "#7f7f7f", "#111111"]]];
   function freeSpot() { var k = placed.length; return { x: 70 + (k * 131) % 760, y: 70 + (Math.floor(k * 131 / 760) * 124) % 420 }; }
   function takeToTable(list) {
     var fresh = list.filter(function (c) { return !placed.some(function (x) { return x.n === c.number; }); });
@@ -1915,10 +2037,23 @@
     keepP.disabled = !placed.length;
     t.appendChild(el("div", { class: "acts" }, [names, clear, keepP]));
     if (CFG.table === "palette") { var tback = el("button", { type: "button", class: "back tback", text: "Palettes" }); tback.addEventListener("click", function () { goView(function () { st.view = "palettes"; }); }); t.appendChild(tback); }
-    // Three grounds down the right: white, mid gray and black, to set a color on (Albers; deep dive 1)
-    [["#ffffff", "On white"], ["#7f7f7f", "On mid gray"], ["#111111", "On black"]].forEach(function (g, i) {
-      t.appendChild(el("div", { class: "ground", style: "left:900px;top:" + (56 + i * 196) + "px;background:" + g[0] + (i ? "" : ";box-shadow:inset 0 0 0 1px #e2e2e4") }, [el("p", { text: g[1] })]));
-    });
+    // The ground under the whole table, picked from a small index down the right (entry 307; it was three squares there,
+    // white, mid gray and black, after Albers)
+    var secs = el("div", { class: "gsecs", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]);
+    function paintGround() {
+      var g = GROUNDS.filter(function (x) { return x[0] === tableGround; })[0] || GROUNDS[0];
+      t.setAttribute("data-ground", g[0]);
+      t.style.backgroundColor = g[2][1];   // under the sections too, so no seam shows between them
+      Array.prototype.forEach.call(secs.children, function (sec, i) { sec.style.backgroundColor = g[2][i]; });
+    }
+    t.insertBefore(secs, t.firstChild);
+    var ix = el("div", { class: "grounds-ix", role: "group", "aria-label": "The ground under the table" }, GROUNDS.map(function (g) {
+      var b = el("button", { type: "button", "aria-pressed": String(tableGround === g[0]) }, [el("i", { style: "background:linear-gradient(90deg," + g[2][0] + " 0 33.4%," + g[2][1] + " 33.4% 66.7%," + g[2][2] + " 66.7%)" }), g[1]]);
+      b.addEventListener("click", function () { tableGround = g[0]; paintGround(); Array.prototype.forEach.call(ix.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
+      return b;
+    }));
+    t.appendChild(ix);
+    paintGround();
     function toT(e) { var r = t.getBoundingClientRect(), k = r.width / t.offsetWidth; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; }
     function chip(p) {
       var c = byNo(p.n); if (!c) return;
@@ -2186,21 +2321,22 @@
     trail = trail || defaultTrail(c);
     var nextTrail = trail.concat([{ label: title(c), go: function () { openCard(c, trail); } }]);
     // Where you found it: the crop, or the eight samples around the color. Neither has a caption (Noah, entry 188)
-    var src = c.crop ? el("img", { class: "crop", src: c.cropHi || c.crop, alt: "" }) : el("div", { class: "nb", "aria-hidden": "true" }, (c.neighbors ? [c.neighbors[0], c.neighbors[1], c.neighbors[2], c.neighbors[3], c.hex, c.neighbors[4], c.neighbors[5], c.neighbors[6], c.neighbors[7]] : [c.hex]).map(function (h) { return el("i", { style: "background:" + h }); }));
+    var src = c.crop ? el("img", { class: "crop", src: c.cropHi || c.crop, alt: "" }) : el("div", { class: "nb" + (c.neighbors ? "" : " solo"), "aria-hidden": "true" }, [el("div", { class: "mz" }, (c.neighbors ? [c.neighbors[0], c.neighbors[1], c.neighbors[2], c.neighbors[3], c.hex, c.neighbors[4], c.neighbors[5], c.neighbors[6], c.neighbors[7]] : [c.hex]).map(function (h) { return el("i", { style: "background:" + h }); }))]);
     var name = el("p", { class: "sp-nm", contenteditable: "true", role: "textbox", "aria-label": "Name this color", "data-placeholder": c.placeholder, spellcheck: "false" });
     name.textContent = c.name || "";
     name.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); name.blur(); } });
     name.addEventListener("input", function () { var v = name.textContent.trim(); c.name = v || null; if (!v) name.textContent = ""; drawStrips(); });
     var dl = el("dl", { class: "sp-rows" });
     function row(k, v) { dl.appendChild(el("dt", { text: k })); dl.appendChild(el("dd", null, [v])); }
-    var found = el("span", null, [c.app + ", " + c.src]);
+    var addr = c.real && c.url ? addrOf(c.url) : null;
+    var found = el("span", null, [[c.app, c.src].filter(Boolean).join(", ") + (addr && c.src ? "." : ""), addr ? el("span", { class: "addr", title: c.url, text: addr }) : null]);
     if (c.screen) {
       var back = el("button", { type: "button", text: c.url ? c.url : "Back to the source" });
       back.addEventListener("click", function () { goToSource(c); });
       found = el("span", null, [c.app + ", " + c.src + ". ", back]);
     }
     row("Found", found);
-    row("Kept", el("span", { class: "num", text: c.day + (c.screen ? ", 2:22 PM" : "") }));
+    row("Kept", el("span", { class: "num", text: c.day + (c.screen ? ", 2:22 PM" : c.real ? ", " + timeOf(dateOf(c)) : "") }));
     var vals = el("span", { class: "vals num" });
     [["Hex", c.hex], ["RGB", PC.displayRgb(c.hex)], ["OKLCH", PC.displayOklch(c.hex)]].forEach(function (v) {
       var b = el("button", { type: "button", title: "Copy " + v[0], text: v[1] });
@@ -2245,7 +2381,7 @@
     x.addEventListener("click", function () { closeSheet(true); });
     var card = el("div", { class: "spec", role: "dialog", "aria-label": title(c) }, [
       el("div", { class: "sp-src" }, [src,
-        el("div", { class: "sp-chip" }, [el("div", { class: "sw", style: "background:" + c.hex }), el("p", { class: "lb num" }, [el("span", { text: no(c.number) }), el("span", { text: c.hex })])])]),
+        el("div", { class: "sp-chip" }, [el("div", { class: "sw", style: "background:" + c.hex }), el("p", { class: "lb num" }, [el("span", { text: numeral(c.number) }), el("span", { text: c.hex })])])]),
       el("div", { class: "sp-form" }, [
         el("div", { class: "sp-top" }, [trailRow(trail, c), x]),
         name,
@@ -2262,8 +2398,8 @@
   }
   function trailRow(trail, c) {
     var tr = el("p", { class: "trail" });
-    trail.forEach(function (t) { var b = el("button", { type: "button", text: t.label }); b.addEventListener("click", t.go); tr.appendChild(b); tr.appendChild(el("span", { class: "sep", "aria-hidden": "true", text: "›" })); });
-    tr.appendChild(el("span", { class: "here-now num", text: no(c.number) }));
+    trail.forEach(function (t) { var b = el("button", { type: "button", title: t.label, text: t.label }); b.addEventListener("click", t.go); tr.appendChild(b); tr.appendChild(el("span", { class: "sep", "aria-hidden": "true", text: "›" })); });
+    tr.appendChild(el("span", { class: "here-now num", text: numeral(c.number) }));
     return tr;
   }
   function goToSource(c) {
@@ -2320,6 +2456,7 @@
   function toggleKeys() { var off = document.body.classList.toggle("nokeys"); $("c-keys").setAttribute("aria-pressed", String(!off)); }
   addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input, textarea, [contenteditable=true]")) return;
+    if (APP && !e.metaKey && !e.ctrlKey && (/^[pPkKhH]$/.test(e.key) || e.code === "KeyC" && e.altKey)) return;
     if (play.on && (e.key === "Escape" || e.key === "p" || e.key === "P")) { e.preventDefault(); stopPlay(); return; }
     if (play.on) return;
     if ((e.key === "p" || e.key === "P") && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); runPlay(); return; }
@@ -2338,6 +2475,7 @@
   });
 
   function fit() {
+    if (APP) { W = innerWidth; H = innerHeight; stage.style.width = W + "px"; stage.style.height = H + "px"; }
     var vp = $("viewport").getBoundingClientRect(), k = Math.min(vp.width / W, vp.height / H);
     stage.style.transform = "translate(-50%, -50%) scale(" + k + ")";
   }
@@ -2351,6 +2489,13 @@
     placed = []; tableNames = false; $("q").value = ""; hideHuntPill();
     if (toastEl) { toastEl.remove(); toastEl = null; }
     seedSample();
+    if (APP) {
+      if (q.get("archive") === "empty") { colors = []; palettes = []; shared = []; next = 1; }
+      if (q.get("archive") === "years") { useYearsArchive(); shared = []; }
+      st.fresh = !colors.length; drawStrips(); openWindow(); post("ready", { next: next });
+      if (typeof done === "function") done();
+      return;
+    }
     seedToday(function () { renumber(); drawStrips(); if (q.has("scene")) scene(q.get("scene")); if (typeof done === "function") done(); });
   }
   /* Scenes, for the dashboard's Work page and the storyboards: ?scene=picking, landed, naming, desk, first, days, compact,
@@ -3242,9 +3387,68 @@
   // ?wait loads the desk without starting the playback, so the video's player can start it on its own clock (PalitV3.play)
   // (deep dive 2's waits on its first open, the camera close on its white: usersOpen)
   if (q.has("play") && !q.has("wait")) setTimeout(q.get("play") === "users" ? runUsers : runPlay, 900); else start(q.get("play") === "users" ? usersOpen : undefined);
+  // scene(name, { fresh: true }) starts over first, so nothing from the scene before stays (the landing page's steps, entry 313).
   // clock(): when the playback's clock started, in milliseconds since 1970, or null before it starts. The dashboard's moving
   // previews (design/history/shots/video/previews.mjs, entry 214) line their frames up with it.
-  window.PalitV3 = { play: function () { if (!play.on) (q.get("play") === "users" ? runUsers : runPlay)(); }, clock: function () { return play.on && play.t0 ? performance.timeOrigin + play.t0 : null; }, timing: function () { return (play.log || []).slice(); }, set: function (o) { setCfg(o); if (!$("pw").hidden) render(true); else applyCfg(); return CFG; }, get: function () { return JSON.parse(JSON.stringify(CFG)); }, keys: CFG_KEYS, scene: function (n) { closeSheet(); hideHuntPill(); if (st.fresh || !colors.length) { start(function () { scene(n); }); return; } st.all = false; st.study = null; st.q = ""; $("q").value = ""; st.open = {}; st.selected = []; $("q").parentNode.classList.remove("open"); scene(n); } };
+  window.PalitV3 = { play: function () { if (!play.on) (q.get("play") === "users" ? runUsers : runPlay)(); }, clock: function () { return play.on && play.t0 ? performance.timeOrigin + play.t0 : null; }, timing: function () { return (play.log || []).slice(); }, set: function (o) { setCfg(o); if (!$("pw").hidden) render(true); else applyCfg(); return CFG; }, get: function () { return JSON.parse(JSON.stringify(CFG)); }, keys: CFG_KEYS, scene: function (n, o) { closeSheet(); hideHuntPill(); if ((o && o.fresh) || st.fresh || !colors.length) { start(function () { scene(n); }); return; } st.all = false; st.study = null; st.q = ""; $("q").value = ""; st.open = {}; st.selected = []; $("q").parentNode.classList.remove("open"); scene(n); } };
+  /* ---------- The desktop app's side (entry 304) ---------- */
+  // A real pick from the shell: { id, hex, app, title, at }, url when it came from a browser, and, once you've edited it,
+  // name, note and pinned. With Screen Recording allowed it also brings crop, a picture of where it was picked (a JPEG data URL, 180 points around it), and the
+  // eight neighbors around it, so its place shows the real picture, not a blur (Noah, November 5). It takes the next number
+  // and lands with the sound; load() brings back every pick kept before, quietly, in the order they were kept
+  function real(p, quiet) {
+    // Without the window's title (Screen Recording off), the page's site names the place
+    var at = new Date(p.at || Date.now()), place = p.title || (p.url && siteOf(p.url)) || p.app || "Desktop";
+    var c = make({ number: next++, hex: String(p.hex).toLowerCase(), name: p.name || null, note: p.note || "", pinned: !!p.pinned,
+      placeholder: PC.placeholder(String(p.hex).toLowerCase(), p.app || "Desktop"), app: p.app || "Desktop", place: place, src: p.title || null, url: p.url || null,
+      day: dayName(at), at: at.toISOString(), neighbors: p.neighbors || null, crop: p.crop || null });
+    c.real = p.id;
+    colors.push(c);
+    // Picks kept with ⇧ held share the shell's run id, and become one palette once two do, the way v3's own ⇧ picks do
+    // (A45, pick and endRun): named “Palette from” the first one's place (Noah, November 6)
+    if (p.palette) {
+      c.run = p.palette;
+      var pal = palettes.filter(function (x) { return x.id === p.palette; })[0];
+      if (!pal) {
+        var before = colors.filter(function (o) { return o !== c && o.run === p.palette; });
+        if (before.length) {
+          pal = { id: p.palette, name: null, members: before.map(function (o) { return o.number; }), day: c.day, placeholder: "Palette from " + before[0].place };
+          palettes.unshift(pal);
+          before.forEach(function (o) { o.palette = pal.id; });
+        }
+      }
+      if (pal) { pal.members.push(c.number); c.palette = pal.id; }
+    }
+    // Days goes back to the top, so you see it land under Today
+    if (!quiet) { if (st.fresh) st.fresh = false; sound(); drawStrips(c.number); render(true); if (st.view === "days" && !st.all && !st.q) $("body").scrollTop = 0; }
+    return c.number;
+  }
+  // What you change on a real pick goes back to the shell, which keeps it with the pick
+  var edits = "";
+  if (APP) setInterval(function () {
+    var now = JSON.stringify(colors.filter(function (c) { return c.real; }).map(function (c) { return { id: c.real, name: c.name || null, note: c.note || "", pinned: !!c.pinned }; }));
+    if (now !== edits) { if (edits) post("edits", JSON.parse(now)); edits = now; }
+  }, 1500);
+  // Where the bar can drag the window: the bar, minus every control on it
+  var regionT = 0;
+  function regions() {
+    clearTimeout(regionT);
+    regionT = setTimeout(function () {
+      var bar = $("pw").querySelector(".bar"); if (!bar) return;
+      function box(n) { var r = n.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }
+      post("regions", { bar: box(bar), holes: Array.prototype.filter.call(bar.querySelectorAll("button, input, label, a, [role=group] > *"), function (n) { return n.offsetParent; }).map(box) });
+    }, 80);
+  }
+  if (APP) { addEventListener("resize", regions); new MutationObserver(regions).observe($("pw"), { subtree: true, childList: true, attributes: true }); }
+  if (APP) window.PalitApp = {
+    real: function (p) { return real(p, false); },
+    load: function (list) { (list || []).forEach(function (p) { real(p, true); }); if (colors.length) st.fresh = false; drawStrips(); render(); regions(); return next - 1; },
+    // Naming as you pick (⌥, the shell's own field beside the pointer): the color's placeholder, then the name it was given
+    placeholder: function (hex, app) { return PC.placeholder(String(hex).toLowerCase(), app || "Desktop"); },
+    name: function (id, name) { var c = colors.filter(function (o) { return o.real === id; })[0]; if (!c) return null; c.name = name || null; drawStrips(); if (!$("pw").hidden) render(true); return c.number; },
+    // The real title bar: its height, and where the traffic lights end
+    bar: function (h, w) { document.body.style.setProperty("--app-bar", h + "px"); document.body.style.setProperty("--app-lights", Math.max(0, w - 16) + "px"); regions(); }
+  };
   window.PalitV2 = { play: runPlay, stop: stopPlay, playing: function () { return play.on; }, colors: function () { return colors; }, palettes: function () { return palettes; }, open: openWindow, pick: function (x, y, more) { return pick(x, y, { more: !!more }); }, card: function (n) { openCard(byNo(n)); }, state: st };
 })();
 </script>

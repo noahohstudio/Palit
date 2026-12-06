@@ -1793,7 +1793,8 @@
     var saw = swatch("What you saw"), rem = swatch("What you remember");
     var hex1 = txt("t-s num", SAW, { left: 0, top: -50, width: 300 }, saw);
     var BRD = window.PALIT_BRAND || {}, mark = el("div", "a", null, { left: BX + U1 * BW - SQ / 2, top: SY, width: SQ, height: SQ, background: GRN });
-    if (BRD.markUrl && BRD.markMode !== "image") mark.style.webkitMask = mark.style.mask = "url(\"" + BRD.markUrl + "\") center / contain no-repeat";
+    var FMK = BRD.filmMarkUrl || BRD.markUrl;
+    if (FMK && BRD.markMode !== "image") mark.style.webkitMask = mark.style.mask = "url(\"" + FMK + "\") center / contain no-repeat";
 
     // ---- 2. Before a click, 2 of 9 (the audit, entry 120; Noah, October 19: “it doesn't look like our visual language ... It's
     // also spaced kind of a funny way”): v2's real Days, a click that grows its card out of the color (all nine), the card closing
@@ -2071,7 +2072,7 @@
     ], LASTKEPT = PAL[2].hex;
     function sm(x) { x = clamp01(x); return x * x * x * (x * (x * 6 - 15) + 10); }
     function lerp(a, b, x) { return a + (b - a) * x; }
-    function markIn(n, color) { if (B.markUrl && B.markMode !== "image") n.style.webkitMask = n.style.mask = "url(\"" + B.markUrl + "\") center / contain no-repeat"; n.style.background = color; }
+    function markIn(n, color) { var fm = B.filmMarkUrl || B.markUrl; if (fm && B.markMode !== "image") n.style.webkitMask = n.style.mask = "url(\"" + fm + "\") center / contain no-repeat"; n.style.background = color; }
     // The camera on intent (rule 6): each move a tween that starts and stops softly, zooming in log space about what it looks at
     var MOVES = [{ t0: 6.6, d: 1.3, z: 1.16, fx: 960, fy: 560 }, { t0: 10.75, d: 1.15, z: 1, fx: 960, fy: 560 }, { t0: 18.0, d: 5.2, z: 1.04, fx: 960, fy: 467 }];
     function camAt(t) { var z = 1, fx = 960, fy = 540; MOVES.forEach(function (m) { if (t < m.t0) return; z = Math.exp(Math.log(z) + (Math.log(m.z) - Math.log(z)) * sm((t - m.t0) / m.d)); fx = m.fx; fy = m.fy; }); return { z: z, fx: fx, fy: fy }; }

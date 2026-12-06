@@ -40,6 +40,7 @@ The deliverable was the film: 9:18, at 1080p and 60 fps, with Noah's and Daeun's
 | The filmed footage and how it was graded | `design/video/footage/` (its `README.md` lists every clip) |
 | Figma, for Daeun: v1, v2 and v3, each with a "what changed" overview | https://www.figma.com/design/z2QGOPbNn4LZo7ieT0Gw3b/Palette-Ideation |
 | The meeting notes with Daeun (private) | `docs/08-daeun-meeting.md` |
+| The finalist weekend, and the call with Naheel before it (private) | `docs/15-finals-weekend.md`, `docs/16-naheel-call.md` |
 | The public dashboard | https://noahohstudio.github.io/Palit/ (repository noahohstudio/Palit) |
 
 ## The steps, in order
@@ -102,6 +103,7 @@ The entry numbers point into `decisions.js`, and each one opens on the dashboard
 
 `publish.sh` keeps these off the public site:
 - `docs/08-daeun-meeting.md`: the meeting notes, Noah's call.
+- `docs/15-finals-weekend.md` and `docs/16-naheel-call.md`: where we'll be on the weekend, the guests, and the call's career notes.
 - `design/video/audio/`: the music, which we may use but not host, and the voices.
 - `design/video/footage/`: the filmed footage, the grades and the exports.
 - The full-size original photos: `design/v2/screens/sources/*-original.jpg`.

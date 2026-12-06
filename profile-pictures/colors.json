@@ -1,0 +1,274 @@
+[
+ {
+  "hex": "#d14808",
+  "name": "Hyacinth red",
+  "from": "On Wikimedia Commons: crocoite from the Dundas extended mine",
+  "named": true,
+  "n": "01",
+  "file": "palit-01-d14808.png"
+ },
+ {
+  "hex": "#e09336",
+  "name": "Golden tip",
+  "from": "The same crocoite, its golden tip",
+  "named": true,
+  "n": "02",
+  "file": "palit-02-e09336.png"
+ },
+ {
+  "hex": "#2e6b6f",
+  "name": "Pool tile",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "03",
+  "file": "palit-03-2e6b6f.png"
+ },
+ {
+  "hex": "#d98e04",
+  "name": "Taxi",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "04",
+  "file": "palit-04-d98e04.png"
+ },
+ {
+  "hex": "#a8432a",
+  "name": "Brick, Chinatown",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "05",
+  "file": "palit-05-a8432a.png"
+ },
+ {
+  "hex": "#4f7cac",
+  "name": "Workwear blue",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "06",
+  "file": "palit-06-4f7cac.png"
+ },
+ {
+  "hex": "#6f97c6",
+  "name": "Workwear blue, lighter",
+  "from": "Picked for deep dive two in the film",
+  "named": true,
+  "n": "07",
+  "file": "palit-07-6f97c6.png"
+ },
+ {
+  "hex": "#5b3a63",
+  "name": "Plum label",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "08",
+  "file": "palit-08-5b3a63.png"
+ },
+ {
+  "hex": "#8bae7c",
+  "name": "Sage",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "09",
+  "file": "palit-09-8bae7c.png"
+ },
+ {
+  "hex": "#a9b9a0",
+  "name": "Lichen",
+  "from": "The prototype's sample archive",
+  "named": true,
+  "n": "10",
+  "file": "palit-10-a9b9a0.png"
+ },
+ {
+  "hex": "#13808f",
+  "name": "Dark cyan",
+  "from": "Picked for Palit's lines, on Noah's note",
+  "named": true,
+  "n": "11",
+  "file": "palit-11-13808f.png"
+ },
+ {
+  "hex": "#d23c2a",
+  "name": "Noah's red",
+  "from": "Our speaker colors from the film, a draft",
+  "named": true,
+  "n": "12",
+  "file": "palit-12-d23c2a.png"
+ },
+ {
+  "hex": "#2fb3ad",
+  "name": "Daeun's turquoise",
+  "from": "Our speaker colors from the film, a draft",
+  "named": true,
+  "n": "13",
+  "file": "palit-13-2fb3ad.png"
+ },
+ {
+  "hex": "#6f3619",
+  "name": "Dark orange from Crocoite photo",
+  "from": "Picked from “Crocoite from the Dundas extended mine” by JJ Harrison (CC BY-SA), on Wikimedia Commons, the pixel at 1282, 883",
+  "named": false,
+  "n": "14",
+  "file": "palit-14-6f3619.png"
+ },
+ {
+  "hex": "#c37a4d",
+  "name": "Orange from Crocoite photo",
+  "from": "Picked from “Crocoite from the Dundas extended mine” by JJ Harrison (CC BY-SA), on Wikimedia Commons, the pixel at 520, 666",
+  "named": false,
+  "n": "15",
+  "file": "palit-15-c37a4d.png"
+ },
+ {
+  "hex": "#301105",
+  "name": "Dark orange from Crocoite photo",
+  "from": "Picked from “Crocoite from the Dundas extended mine” by JJ Harrison (CC BY-SA), on Wikimedia Commons, the pixel at 1298, 690",
+  "named": false,
+  "n": "16",
+  "file": "palit-16-301105.png"
+ },
+ {
+  "hex": "#c4a999",
+  "name": "Light orange from Crocoite photo",
+  "from": "Picked from “Crocoite from the Dundas extended mine” by JJ Harrison (CC BY-SA), on Wikimedia Commons, the pixel at 713, 425",
+  "named": false,
+  "n": "17",
+  "file": "palit-17-c4a999.png"
+ },
+ {
+  "hex": "#7c544b",
+  "name": "Red from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 417, 1885",
+  "named": false,
+  "n": "18",
+  "file": "palit-18-7c544b.png"
+ },
+ {
+  "hex": "#7a935a",
+  "name": "Green from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 3691, 1653",
+  "named": false,
+  "n": "19",
+  "file": "palit-19-7a935a.png"
+ },
+ {
+  "hex": "#996e66",
+  "name": "Red from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 1251, 2070",
+  "named": false,
+  "n": "20",
+  "file": "palit-20-996e66.png"
+ },
+ {
+  "hex": "#597248",
+  "name": "Green from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 3645, 1700",
+  "named": false,
+  "n": "21",
+  "file": "palit-21-597248.png"
+ },
+ {
+  "hex": "#3a502e",
+  "name": "Dark green from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 3274, 1622",
+  "named": false,
+  "n": "22",
+  "file": "palit-22-3a502e.png"
+ },
+ {
+  "hex": "#3e3432",
+  "name": "Dark neutral from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 432, 1591",
+  "named": false,
+  "n": "23",
+  "file": "palit-23-3e3432.png"
+ },
+ {
+  "hex": "#212022",
+  "name": "Dark neutral from Harlem brownstones",
+  "from": "Picked from “Harlem, New York brownstones” by Paul Lowry (CC BY 4.0), on Wikimedia Commons, the pixel at 2100, 1947",
+  "named": false,
+  "n": "24",
+  "file": "palit-24-212022.png"
+ },
+ {
+  "hex": "#23405f",
+  "name": "Dark blue from The Great Wave",
+  "from": "Picked from Hokusai's “Under the Wave off Kanagawa”, the Met's open access image, the pixel at 900, 741",
+  "named": false,
+  "n": "25",
+  "file": "palit-25-23405f.png"
+ },
+ {
+  "hex": "#416c8b",
+  "name": "Blue from The Great Wave",
+  "from": "Picked from Hokusai's “Under the Wave off Kanagawa”, the Met's open access image, the pixel at 1736, 2078",
+  "named": false,
+  "n": "26",
+  "file": "palit-26-416c8b.png"
+ },
+ {
+  "hex": "#788488",
+  "name": "Gray from The Great Wave",
+  "from": "Picked from Hokusai's “Under the Wave off Kanagawa”, the Met's open access image, the pixel at 2186, 2336",
+  "named": false,
+  "n": "27",
+  "file": "palit-27-788488.png"
+ },
+ {
+  "hex": "#69a37c",
+  "name": "Green from Grand Prismatic Spring",
+  "from": "Picked from “Grand Prismatic Spring” by Jim Peaco, National Park Service (public domain), the pixel at 1095, 992",
+  "named": false,
+  "n": "28",
+  "file": "palit-28-69a37c.png"
+ },
+ {
+  "hex": "#d4ac69",
+  "name": "Light yellow from Grand Prismatic Spring",
+  "from": "Picked from “Grand Prismatic Spring” by Jim Peaco, National Park Service (public domain), the pixel at 1270, 861",
+  "named": false,
+  "n": "29",
+  "file": "palit-29-d4ac69.png"
+ },
+ {
+  "hex": "#ad957d",
+  "name": "Orange from Grand Prismatic Spring",
+  "from": "Picked from “Grand Prismatic Spring” by Jim Peaco, National Park Service (public domain), the pixel at 2832, 876",
+  "named": false,
+  "n": "30",
+  "file": "palit-30-ad957d.png"
+ },
+ {
+  "hex": "#2a51b7",
+  "name": "Blue from Jardin Majorelle",
+  "from": "Picked from “Le jardin des majorelle l5” by Viault (CC BY-SA 4.0), on Wikimedia Commons, the pixel at 2358, 752",
+  "named": false,
+  "n": "31",
+  "file": "palit-31-2a51b7.png"
+ },
+ {
+  "hex": "#628ce2",
+  "name": "Blue from Jardin Majorelle",
+  "from": "Picked from “Le jardin des majorelle l5” by Viault (CC BY-SA 4.0), on Wikimedia Commons, the pixel at 1179, 604",
+  "named": false,
+  "n": "32",
+  "file": "palit-32-628ce2.png"
+ },
+ {
+  "hex": "#992a2f",
+  "name": "Red from Jardin Majorelle",
+  "from": "Picked from “Le jardin des majorelle l5” by Viault (CC BY-SA 4.0), on Wikimedia Commons, the pixel at 2666, 994",
+  "named": false,
+  "n": "33",
+  "file": "palit-33-992a2f.png"
+ },
+ {
+  "hex": "#cec587",
+  "name": "Light yellow from Jardin Majorelle",
+  "from": "Picked from “Le jardin des majorelle l5” by Viault (CC BY-SA 4.0), on Wikimedia Commons, the pixel at 2546, 564",
+  "named": false,
+  "n": "34",
+  "file": "palit-34-cec587.png"
+ }
+]

@@ -13,6 +13,7 @@
     background: var(--chrome);
     color: var(--ink);
     font: 15px/1.5 var(--font);
+    font-weight: var(--weight);
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-underline-offset: 2px; text-decoration-color: rgba(29, 29, 31, 0.3); }
@@ -25,7 +26,7 @@
   /* Top */
   .top { border-bottom: 1px solid var(--rule); background: var(--paper); }
   .top .wrap { display: flex; align-items: baseline; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
-  .top .mark { font-weight: 400; letter-spacing: -0.01em; text-decoration: none; }
+  .top .mark { font-weight: var(--weight); letter-spacing: -0.01em; text-decoration: none; }
   .top .where { color: var(--ink-2); font-size: 13px; }
   .top .back { margin-left: auto; font-size: 13px; }
 
@@ -38,14 +39,14 @@
     font-size: clamp(44px, 7.2vw, 104px);
     line-height: 0.96;
     letter-spacing: -0.035em;
-    font-weight: 400;
+    font-weight: var(--weight);
     margin: 12px 0 0;
     outline: none;
     min-height: 1em;
     overflow-wrap: anywhere;
     cursor: text;
   }
-  .name-edit:empty::before { content: attr(data-placeholder); color: var(--ink-2); font-weight: 400; }
+  .name-edit:empty::before { content: attr(data-placeholder); color: var(--ink-2); font-weight: var(--weight); }
   .name-edit:focus-visible { box-shadow: inset 0 -2px 0 var(--ink); }
   .hero-hint { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
   .hero-foot { margin-top: auto; padding-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--rule-soft); }
@@ -55,18 +56,18 @@
   .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--rule); }
   .principles > div { padding: 20px 24px 0 0; }
   .principles > div + div { padding-left: 24px; border-left: 1px solid var(--rule-soft); }
-  .principles h2 { font-size: 20px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 400; }
+  .principles h2 { font-size: 20px; line-height: 1.2; letter-spacing: -0.015em; font-weight: var(--weight); }
   .principles p { margin-top: 8px; font-size: 13px; color: var(--ink-2); max-width: 32ch; }
 
   /* Levels */
   .level { margin-top: 96px; }
   .level-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
-  .level-head h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; font-weight: 400; }
-  .level-head h2 .step { font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--ink-2); vertical-align: top; margin-right: 12px; }
+  .level-head h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; font-weight: var(--weight); }
+  .level-head h2 .step { font-size: 15px; letter-spacing: 0; font-weight: var(--weight); color: var(--ink-2); vertical-align: top; margin-right: 12px; }
   .level-head p { font-size: 15px; color: var(--ink-2); max-width: 46ch; }
 
   .spec { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--rule-soft); }
-  .spec h3 { font-size: 17px; letter-spacing: -0.01em; font-weight: 400; }
+  .spec h3 { font-size: 17px; letter-spacing: -0.01em; font-weight: var(--weight); }
   .spec .what { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
   .why { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
   .why a { font-size: 11px; padding: 1px 6px; border: 1px solid var(--rule-soft); text-decoration: none; color: var(--ink-2); }
@@ -80,7 +81,7 @@
   .token { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--paper); }
   .token .chip { height: 72px; border-bottom: 1px solid var(--rule); }
   .token .t { padding: 8px 10px 10px; font-size: 13px; }
-  .token .t b { display: block; font-weight: 400; }
+  .token .t b { display: block; font-weight: var(--weight); }
   .token .t span { font-size: 11px; color: var(--ink-2); display: block; }
   .type-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
   .type-row:last-child { border-bottom: 0; }
@@ -110,8 +111,8 @@
 
   .calls { counter-reset: call; border-top: 1px solid var(--rule); }
   .calls li { list-style: none; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 18px 0; border-bottom: 1px solid var(--rule-soft); }
-  .calls h3 { font-size: 15px; font-weight: 400; }
-  .calls-sub { font-size: 20px; font-weight: 400; letter-spacing: -0.015em; margin: 32px 0 8px; }
+  .calls h3 { font-size: 15px; font-weight: var(--weight); }
+  .calls-sub { font-size: 20px; font-weight: var(--weight); letter-spacing: -0.015em; margin: 32px 0 8px; }
   .calls .code { font-size: 11px; color: var(--ink-2); margin-top: 6px; display: block; }
   .calls p { font-size: 13px; color: var(--ink-2); }
   .calls ul { margin: 0; padding: 0; }
@@ -220,7 +221,7 @@
   .nx-m-sw { position: relative; background: var(--c); }
   .nx-m-day + .nx-m-day { margin-top: 10px; }
   .nx-m-dh { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; }
-  .nx-m-dh b { font-weight: 400; font-size: 14px; letter-spacing: -0.015em; line-height: 1; }
+  .nx-m-dh b { font-weight: var(--weight); font-size: 14px; letter-spacing: -0.015em; line-height: 1; }
   .nx-m-dh span { font-size: 9px; color: var(--ink-2); }
   .nx-m-line { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 6px; }
   .nx-m-line + .nx-m-line { margin-top: 6px; }
@@ -231,7 +232,7 @@
   .nx-m-row .nx-m-sw { flex: 1 0 var(--w); max-width: calc(var(--w) * 2.2); height: var(--h); }
   .nx-m-nm { position: absolute; left: 4px; right: 3px; bottom: 3px; font-size: 8.5px; line-height: 1.1; color: var(--on); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nx-m-pl { margin: 6px 0 3px; font-size: 9px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nx-m-pl b { font-weight: 400; color: var(--ink); }
+  .nx-m-pl b { font-weight: var(--weight); color: var(--ink); }
   .nx-m-cs { display: flex; gap: 2px; }
   .nx-m-cs > div { flex: 1; min-width: 0; max-width: 60px; }
   .nx-m-cs .nx-m-sw { height: 42px; }
@@ -246,7 +247,7 @@
   .nx-days { padding: 16px 18px 20px; }
   .nx-day + .nx-day { margin-top: 18px; }
   .nx-dh { display: flex; align-items: baseline; gap: 10px; border: 0; padding: 0 0 8px; background: none; cursor: pointer; text-align: left; color: var(--ink); }
-  .nx-dh b { font-weight: 400; font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
+  .nx-dh b { font-weight: var(--weight); font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
   .nx-dh span { font-size: 12px; color: var(--ink-2); }
   .nx-dh i { width: 6px; height: 6px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(-45deg); margin-left: 2px; align-self: center; transition: transform 200ms; }
   .nx-dh[aria-expanded="true"] i { transform: rotate(45deg); }
@@ -294,7 +295,7 @@
   .nx-tres li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
   .nx-tres li:hover, .nx-tres li.nx-hi { background: rgba(0, 0, 0, 0.07); }
   .nx-tres i { width: 22px; height: 22px; }
-  .nx-tres b { display: block; font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nx-tres b { display: block; font-weight: var(--weight); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nx-tres span { display: block; font-size: 11px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nx-tres .nx-none { display: block; padding: 6px 8px; font-size: 12px; color: var(--ink-2); cursor: default; }
   .nx-menudemo { height: 250px; padding: 18px; }
@@ -372,7 +373,7 @@
   .nx-back { border: 0; padding: 0; background: none; cursor: pointer; font-size: 12px; color: var(--ink-2); }
   .nx-back:hover { color: var(--ink); }
   .nx-studyh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 10px; }
-  .nx-studyh b { font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: -0.03em; }
+  .nx-studyh b { font-weight: var(--weight); font-size: 34px; line-height: 1; letter-spacing: -0.03em; }
   .nx-studyh b.nx-ph { opacity: 1; color: var(--ink-2); }
   .nx-studyh > span { font-size: 12px; color: var(--ink-2); }
   .nx-studyh .nx-acts { margin-left: auto; display: flex; gap: 6px; }
@@ -388,7 +389,7 @@
   .nx-col .nx-meta p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nx-col .nx-meta .nx-v { color: var(--ink-2); }
   .nx-col .nx-codes { margin-top: 6px; font-size: 11.5px; color: var(--ink-2); }
-  .nx-col .nx-codes b { font-weight: 400; color: var(--ink); }
+  .nx-col .nx-codes b { font-weight: var(--weight); color: var(--ink); }
   .nx-ver { margin-top: 14px; font-size: 12px; color: var(--ink-2); }
 
   @media (max-width: 1100px) {
@@ -506,7 +507,7 @@
   .w3-days { padding: 6px 20px 54px; }
   .w3-day + .w3-day { margin-top: 18px; }
   .w3-dh { display: flex; align-items: baseline; gap: 10px; border: 0; padding: 0 0 8px; background: none; cursor: pointer; text-align: left; color: var(--ink); }
-  .w3-dh b { font-weight: 400; font-size: var(--dhs, 17px); letter-spacing: -0.02em; line-height: 1; }
+  .w3-dh b { font-weight: var(--weight); font-size: var(--dhs, 17px); letter-spacing: -0.02em; line-height: 1; }
   .w3-dh:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .w3-day.w3-compact { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; }
   .w3-day.w3-compact + .w3-day.w3-compact { margin-top: 6px; }
@@ -519,7 +520,7 @@
   .w3-pls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; }
   .w3-pg { flex: 1 1 260px; min-width: 0; }
   .w3-pg .w3-w { margin-bottom: 6px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
-  .w3-pg .w3-w b { font-weight: 400; color: var(--ink); }
+  .w3-pg .w3-w b { font-weight: var(--weight); color: var(--ink); }
   .w3-pg .w3-via { display: block; margin-top: 1px; font-size: 11px; color: var(--ink-2); }
   .w3-pg .w3-cs { display: flex; gap: 3px; }
   .w3-pg .w3-cs > div { flex: 1; min-width: 0; }
@@ -585,7 +586,7 @@
   .w3-meta .w3-src { width: 30px; height: 30px; }
   .w3-meta .w3-v { color: var(--ink-2); }
   .w3-codes { margin-top: 6px; font-size: 11px; color: var(--ink-2); }
-  .w3-codes b { font-weight: 400; color: var(--ink); }
+  .w3-codes b { font-weight: var(--weight); color: var(--ink); }
   .w3-ver { margin-top: 14px; font-size: 11px; color: var(--ink-2); }
 
   /* The table, inside Palettes (A93): grounds to set colors on, names when you ask, a search at the bottom (A84, A85) */
@@ -610,7 +611,7 @@
   .w3-tres li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
   .w3-tres li:hover, .w3-tres li.w3-hi { background: rgba(0, 0, 0, 0.07); }
   .w3-tres i { width: 22px; height: 22px; }
-  .w3-tres b { display: block; font-weight: 400; font-size: 13px; overflow-wrap: anywhere; }
+  .w3-tres b { display: block; font-weight: var(--weight); font-size: 13px; overflow-wrap: anywhere; }
   .w3-tres span { display: block; font-size: 11px; color: var(--ink-2); overflow-wrap: anywhere; }
   .w3-tres .w3-none { display: block; padding: 6px 8px; font-size: 11px; color: var(--ink-2); cursor: default; }
   .w3-tres .w3-none:hover { background: none; }
@@ -716,7 +717,7 @@
   .w3-sc-names { display: grid; border-top: 1px solid var(--rule-soft); }
   .w3-sc-names div { min-width: 0; padding: 9px 10px 11px; font-size: 13px; }
   .w3-sc-names div + div { border-left: 1px solid var(--rule-soft); }
-  .w3-sc-names b { display: block; font-weight: 400; overflow-wrap: anywhere; }
+  .w3-sc-names b { display: block; font-weight: var(--weight); overflow-wrap: anywhere; }
   .w3-sc-names span { font-size: 11px; color: var(--ink-2); }
   .w3-sc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px; border-top: 1px solid var(--rule-soft); }
   .w3-sc-foot .w3-tt { font-size: 26px; letter-spacing: -0.025em; overflow-wrap: anywhere; }

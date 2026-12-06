@@ -5,6 +5,12 @@
 (function () {
   "use strict";
   var P = window.PALIT || {}, G = window.PALIT_GATE || {};
+  // The tab's icon is Palit's mark (entries 321 and 346): the card, 317 by 460, in the golden tip, like the header's logo. Set
+  // here, as data, because the locked page may name no file but its own
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460"><rect x="71.5" width="317" height="460" fill="#e09336"/></svg>');
+  document.head.appendChild(icon);
 
   function el(tag, attrs, kids) {
     var node = document.createElement(tag);
@@ -37,10 +43,19 @@
     function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     var box = el("div", { class: "pr" });
 
-    // The end splash plays once on the way in and rests on the mark. A click plays it again
-    var open = el("video", { class: "pr-open", src: "preview/opener.mp4", poster: "preview/opener.jpg", playsinline: "", preload: "auto", role: "img", "aria-label": "Palit" });
-    open.muted = true;
-    if (!reduce) { open.autoplay = true; open.addEventListener("click", function () { open.currentTime = 0; go(open); }); }
+    // The logo, in place of the film's end splash and its two squares (entry 347): the card beside "Palit", on the deck's
+    // lockup canvas. The card rises into place, then the name, once on the way in; a click plays it again. The film's clip
+    // (preview/opener.mp4) stays where it is
+    var NS = "http://www.w3.org/2000/svg";
+    function svg(tag, attrs) { var n = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
+    var lock = svg("svg", { class: "lockup", viewBox: "158 160 1205 460", "aria-hidden": "true" });
+    lock.appendChild(svg("rect", { class: "lk-card", x: "158", y: "160", width: "317", height: "460" }));
+    var word = svg("text", { class: "lk-name", x: "618", y: "579" });
+    word.textContent = "Palit";
+    lock.appendChild(word);
+    var open = el("div", { class: "pr-open", role: "img", "aria-label": "Palit" }, [lock]);
+    function rise() { open.classList.remove("play"); void open.offsetWidth; open.classList.add("play"); }
+    if (!reduce) { rise(); open.addEventListener("click", rise); }
     box.appendChild(open);
     box.appendChild(el("div", { class: "pr-hero" }, [
       el("h1", { text: PV.line }),
@@ -127,7 +142,7 @@
       document.body.appendChild(s);
     })(0);
   }
-  // From here the dashboard routes the page; it starts where the address points (Plan, from the preview)
+  // From here the dashboard routes the page; it starts where the address points (Now, from the preview)
   function hand() {
     opened = true;
     window.removeEventListener("hashchange", route);
@@ -136,7 +151,7 @@
   function unlock(value, fail) {
     if (!(window.crypto && crypto.subtle && window.TextEncoder)) { fail("Admin needs the page opened from its site."); return; }
     var fromPreview = onPreview();
-    function after() { if (fromPreview) location.hash = "plan"; }
+    function after() { if (fromPreview) location.hash = "now"; }
     if (G.locked) {
       // The public site: the dashboard comes encrypted (AES-GCM, its key drawn from the password with PBKDF2), so a wrong
       // password simply can't open it
